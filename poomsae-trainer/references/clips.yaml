@@ -1,0 +1,29 @@
+# The elite clips: who is in them and where the camera stands.
+# camera:
+#   front  - at the front of the form, where the judges sit, like my own videos.
+#   rear   - at the back of the form. This is a mirror image of the front, and angles at a joint are the
+#            same in a mirror, so rear clips give angles too. Tested on clips 5 and 6 (same athlete, front
+#            and rear): her 2D angles differ by 8 deg on a typical measurement, about the difference
+#            between two performances. The body hides the arms on the steps where the camera sees the
+#            athlete's back, so arm angles are left out there: rules.yaml's from_behind steps for a front
+#            camera, all the other steps for a rear camera.
+#   corner - at a corner of the mat. Angles look different from there, so these clips only give timing.
+#   moving - the camera walks around the athlete. Timing only.
+# same_athlete_as: two clips of one athlete count as one athlete when checking that elites agree.
+# poses: the pose file to use. The zoomed second pass (_crop) helps when the athlete is tiny in the
+#   frame, but its box can cut off the foot in a side kick, so it is only used where it labels better.
+# follow: for a crowd clip, a time (s) when the athlete is the person nearest the camera.
+# start: for a clip that starts well before the form (walking on, bowing), when the form starts.
+# bad_steps: steps I checked against the frames and found labelled wrong. They are left out.
+elite1: {camera: front, poses: poses/elite1.npz, who: "Korea male team under 30, gold, World Championships 2026"}
+elite2: {camera: front, poses: poses/elite2.npz, who: "World Championships 2026 medallist"}
+elite3: {camera: front, poses: poses/elite3.npz, who: "World Championships 2026 medallist pair"}
+elite4: {camera: moving, poses: poses/elite4.npz, bad_steps: [37, 38], who: "elite athlete, training hall"}
+elite5: {camera: front, poses: poses/elite5.npz, who: "ITC demonstration, front view"}
+elite6: {camera: rear, poses: poses/elite6_crop.npz, same_athlete_as: elite5, who: "ITC demonstration, rear view"}
+elite7: {camera: corner, poses: poses/elite7.npz, follow: 40, bad_steps: [28, 29, 30, 31, 39], who: "MIT ECTC finalist"}
+elite9: {camera: corner, poses: poses/elite9_crop.npz, bad_steps: [32, 33, 34, 35, 36, 37, 38, 39], who: "MIT ECTC finalist"}
+# elite 8 (MIT ECTC finalist) is left out: she is far from the camera at the start and is missed in her
+# first double side kicks, even in the zoomed pass, so most of her steps label wrong.
+# elite 10 (MIT ECTC team of three) is left out: two of the athletes overlap from the camera for most
+# of the form, and MediaPipe merges them or picks up heads in front of the camera instead.

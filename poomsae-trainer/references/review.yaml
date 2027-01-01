@@ -1,0 +1,9 @@
+# By-eye check of the drawn kicks in out/refs/. Kicks listed here are left out of the summary.
+# skip: all    = leave the whole kick out
+# skip: timing = keep the high kick (knee, height, hold) but not the timing, because the setup kick is wrong
+elite1_athlete1_right:
+  skip: all
+  why: wrong movement, knee angles of 17 and 7 deg. This athlete is at the edge of the frame during the kicks
+elite1_athlete3_left:
+  skip: timing
+  why: setup kick missed, the straight standing leg at 5.34 s was found instead

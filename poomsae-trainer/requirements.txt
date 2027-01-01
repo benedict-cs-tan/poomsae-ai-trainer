@@ -1,0 +1,12 @@
+mediapipe
+opencv-python
+numpy
+scipy
+ultralytics
+pyyaml
+imageio-ffmpeg
+pytest
+matplotlib
+pillow
+streamlit
+pandas

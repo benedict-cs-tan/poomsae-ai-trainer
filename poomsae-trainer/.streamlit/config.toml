@@ -1,0 +1,3 @@
+# Phone videos of a full form in 4K are 350 to 450 MB, over Streamlit's 200 MB default.
+[server]
+maxUploadSize = 1000

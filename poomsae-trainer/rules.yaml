@@ -1,0 +1,179 @@
+# Rules for each technique. Change the numbers here, not in the code.
+# Sources: World Taekwondo poomsae rules (minimum standard) and my own competition experience.
+# Thresholds are provisional until the elite reference clips are measured.
+
+koryo:
+  # The full Koryo, in order. The replay names each movement from this list.
+  # Kicks are found from the knee angle, and the rest are split at the pauses between them.
+  # Two techniques joined by "+" are done continuously with no pause, so they are one step.
+  sequence:
+    - double knife hand block, back stance
+    - double side kick (right)
+    - knife hand strike (R) + reverse punch (L), forward stance
+    - body block, back stance
+    - double knife hand block, back stance
+    - double side kick (left)
+    - knife hand strike (L) + reverse punch (R), forward stance
+    - body block, back stance
+    - low knife hand (L) + arc hand strike (R), forward stance
+    - front kick (right)
+    - low knife hand (R) + arc hand strike (L), forward stance
+    - front kick (left)
+    - low knife hand (L) + arc hand strike (R), forward stance, kihap
+    - front kick (right)
+    - knee break (L), forward stance
+    - double fist block, forward stance
+    - front kick (left)
+    - knee break (R), forward stance
+    - double fist block, short stance
+    - knife hand (L), horse-riding stance
+    - target punch (R into L), horse-riding stance
+    - side kick (left)
+    - spear hand thrust (L), forward stance
+    - low block (R), short stance
+    - palm heel pressing block (L), walking stance + elbow strike (R), horse-riding stance
+    - knife hand (R), horse-riding stance
+    - target punch (L into R), horse-riding stance
+    - side kick (right)
+    - spear hand thrust (R), forward stance
+    - low block (L), short stance
+    - palm heel pressing block (R), walking stance + elbow strike (L), horse-riding stance
+    - slow hammer fist target strike (8 counts)
+    # The three high and low knife hands end the same way, but each winds up from a different side
+    - high knife (L) from reverse right + low knife (L) from reverse right, forward stance
+    - step forward
+    - high knife (R) from same right + low knife (R) from reverse left, forward stance
+    - step forward
+    - high knife (L) from same left + low knife (L) from reverse right, forward stance
+    - step forward
+    - arc hand strike (R), forward stance, kihap
+
+  # Steps that end with a loud snap of my uniform. Like the kihaps, they are found from the sound,
+  # which helps where I am far from the camera. If no snap is heard, the pauses are used instead.
+  snaps:
+    - high knife (L) from reverse right + low knife (L) from reverse right, forward stance
+    - high knife (R) from same right + low knife (R) from reverse left, forward stance
+    - high knife (L) from same left + low knife (L) from reverse right, forward stance
+
+  double_side_kick:
+    judged_kick: 2            # the first kick is a setup, only the second is judged
+    knee_lockout_deg: 165     # knee straight at the peak of the kick
+    hold_s: 0.3               # held long enough for judges to see it
+    min_height: null          # foot height above the standing foot, in torso lengths. Set from elite clips.
+    # Grades: MISS breaks a rule above. GOOD passes the rules but is outside the elite range
+    # (references/references.csv). PERFECT passes the rules and is inside the elite range.
+    # low = only too low counts, high = only too high counts, both = either way
+    elite_compare:
+      knee_deg: low
+      height: low
+      hold_s: low
+      gap_s: both
+      rechamber_deg: high
+
+  single_side_kick:
+    knee_lockout_deg: 165
+    hold_s: null              # should hold a moment in the air. Set from elite clips once they measure cleanly.
+    # My full video: left held 0.37 s locked. Right locked for only 0.05 s, then the knee bent back
+    # to about 150 deg while the foot stayed up (retracted too early).
+
+  # Korea Taekwondo Association (KTA) 2026 Poomsae Competition Rules. Page numbers are from that book.
+  # Each failed check is a small mistake (0.1 off accuracy, KTA page 29). steps: {step number: side}.
+  # Checks the video cannot measure (hand shape, fist shape, foot blade) are left out and not judged.
+  # Also left out: the back stance shin at 60 to 70 deg (page 39). The back knee points towards the camera,
+  # so in 2D the shin looks more upright than it is (the elites measure 76 to 82 deg). The elite back stance
+  # angles judge those steps instead. Also left out: walking stance with both knees straight at the palm heel
+  # press (page 38). The press lands while the foot is still stepping, so half the elites failed it.
+  kta:
+    - check: setup_kick_knee_height
+      what: first kick at knee height or higher
+      page: 55
+      steps: {2: right, 6: left}
+    - check: high_kick_face_height
+      what: second kick at face height or higher
+      page: 55
+      steps: {2: right, 6: left}
+    - check: hand_above_hip_during_kick
+      what: no hand below the hip bone during the double side kick
+      page: 55
+      steps: {2: right, 6: left}
+    - check: head_above_hips_in_kick
+      what: head and upper body above the waistline in a side kick
+      page: 45
+      steps: {2: right, 6: left, 22: left, 28: right}
+    - check: front_kick_face_height
+      what: front kick at face height or higher
+      page: 45
+      steps: {10: right, 12: left, 14: right, 17: left}
+    - check: arm_pulled_back_in_kick
+      what: "arc hand arm pulled back during the front kick (KTA: kicking with the arc hand arm still out is a mistake)"
+      page: 55
+      steps: {10: right, 12: left, 14: right}
+    - check: hand_at_neck_or_philtrum
+      what: arc hand strike ends at neck or philtrum height
+      page: 55
+      steps: {9: right, 11: left, 13: right}
+    - check: hand_at_solar_plexus
+      what: target punch at solar plexus height
+      page: 55
+      steps: {21: right, 27: left}
+    - check: arm_straight
+      what: target punch with the arm straight
+      page: 55
+      steps: {21: right, 27: left}
+    - check: strike_on_landing
+      what: spear hand strikes as the kicking foot lands
+      page: 55
+      steps: {23: left, 29: right}
+      max_s: 0.6
+    - check: hand_at_lower_abdomen
+      what: spear hand at lower abdomen height
+      page: 55
+      steps: {23: left, 29: right}
+    - check: press_at_solar_plexus
+      what: palm heel press at solar plexus height
+      page: 56
+      steps: {25: left, 31: right}
+    - check: elbow_at_solar_plexus
+      what: elbow strike at solar plexus height
+      page: 56
+      steps: {25: right, 31: left}
+    - check: slow_strike_duration
+      what: slow hammer fist target strike takes about 8 seconds
+      page: 56
+      steps: {32: both}
+      min_s: 5             # KTA says about 8 s. The start of a slow movement is fuzzy in the video:
+      max_s: 11            # one member of the gold medal team measured 5.1 s while in sync with the others
+    - check: elbows_not_locked
+      what: elbows not fully straight in the slow hammer fist strike
+      page: 56
+      steps: {32: both}
+    - check: forward_stance_back_knee_straight
+      what: forward stance with the back knee straight
+      page: 39
+      steps: {3: any, 7: any, 9: any, 11: any, 13: any, 15: any, 16: any, 18: any, 23: any, 29: any,
+              33: any, 35: any, 37: any, 39: any}
+    - check: toes_forward_in_horse_stance
+      what: toes point forward in horse-riding stance
+      page: 38
+      steps: {20: any, 21: any, 25: any, 26: any, 27: any, 31: any}
+      max_out: 0.29         # sideways toe shift in torso lengths. Elites (front and rear clips): 0.27 at most.
+                            # My right foot in my Oct 3 video: 0.31 to 0.37, and it looks turned out in the frames.
+    - check: horse_stance_upright
+      what: horse-riding stance with the upper body upright
+      page: 38
+      steps: {20: any, 21: any, 25: any, 26: any, 27: any, 31: any}
+
+  # Small mistakes in how a step is done (KTA page 29), from pipeline/transitions.py.
+  # The limits come from the six elite athletes.
+  transitions:
+    sync_s: 0.53         # stance and hands settle within 0.53 s of each other (95% of 77 elite steps do)
+    support_foot: 0.75   # torso lengths the supporting foot may move in a double side kick (elites 0.19 to 0.66)
+
+  # Steps where my back is to the camera, filmed from the judges' side (checked on my full video).
+  # KTA checks that need to see the hands or the kicking foot are skipped there.
+  from_behind: [16, 17, 18, 19, 33, 34, 35, 36, 37, 38, 39]
+
+  # The same step done on the other side, from the (L) and (R) in my sequence. If the elites cannot be
+  # trusted on one side, their ranges from the other side are used with left and right swapped.
+  mirrors: [[1, 5], [2, 6], [3, 7], [4, 8], [9, 11], [10, 12], [15, 18], [20, 26], [21, 27], [22, 28],
+            [23, 29], [24, 30], [25, 31]]

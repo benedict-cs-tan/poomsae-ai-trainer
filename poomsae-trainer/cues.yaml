@@ -1,0 +1,33 @@
+# My approved coaching cues, by technique. Feedback text may only use cues from this list.
+# Some of these can be measured later (marked "measure"). The rest stay as cues.
+
+koryo:
+  double_side_kick:
+    setup_kick:
+      - After the low setup kick, keep the knee chambered for the high kick.   # measure: rechamber angle
+      - Grip the ground with the toes of the supporting foot for balance.
+    high_kick:
+      - Retract the foot and knee back to the chamber position before stepping down.
+      - Grip the ground with the toes of the supporting foot while retracting.
+      - Do not pivot the supporting foot early. It pivots only as you step into the forward stance.   # measure: heel and toe points
+      - Press the supporting foot into the floor to recover into the forward stance.
+  single_side_kick:
+    - Step with the sole flat on the crossing foot and the ball of the foot down on the other.
+    - Turn the kicking foot and hip together to set up the kick.
+    - Hold the kick in the air for a moment with the knee locked. Do not snap the foot back straight away.
+  palm_heel_pressing_block:
+    - Raise the hand and press down, stopping at chest level, with a small step forward.
+    - It is a block, not a strike.
+  elbow_strike:
+    - Pull the fist into the open hand and turn the body into the elbow strike.
+  double_fist_block:
+    - Same block as in Keumgang.
+  slow_hammer_fist_target_strike:
+    - Feet together. Both knife hands start above the head and come down to below the groin over eight counts.
+    - At count 4 (the middle), the left knife hand closes into a fist.
+    - At count 7 the left fist twists, and at count 8 it meets the open right hand with an audible slap.
+  high_low_knife_hand:
+    - All three end the same way. The windup is what changes, so check the side each hand winds up from.
+    - 1st (left hand), high and low both wind up from the reverse right side.
+    - 2nd (right hand), high from the same right side, low from the reverse left side.
+    - 3rd (left hand), high from the same left side, low from the reverse right side.

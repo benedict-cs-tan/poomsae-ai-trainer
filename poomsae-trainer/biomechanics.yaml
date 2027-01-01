@@ -1,0 +1,23 @@
+# The biomechanical reasons a coaching tip may give, from my principles (docs/design-notes.md,
+# "Feedback and biomechanics"). Code picks the principle for each finding from the words in it,
+# and copies the reason as written. The LLM never writes a reason of its own.
+# A finding that no principle fits gets no reason.
+# 2D estimates, so balance stays gentle. Technique only, no injury or medical advice.
+approved: true         # read and approved (Nov 23). Set to false to stop showing reasons.
+
+principles:
+  - name: lever length
+    reason: A tighter rechamber keeps the leg's lever short, so the foot folds back faster and the next kick or step comes sooner.
+    words: [rechamber]
+  - name: supporting foot
+    reason: The supporting foot is the base of the kick. If it slides or pivots early, the kick loses its base and the step into the next stance is harder to control.
+    words: [supporting foot]
+  - name: kinetic chain
+    reason: Power builds from the hip to the knee to the foot or hand. Reaching top speed at the end of the move, not the start, lets each part add to the next.
+    words: [top speed early]
+  - name: balance
+    reason: Keeping the upper body over the base keeps the centre of mass over the feet, so the next move starts balanced. Measured in 2D, so take it as a rough guide.
+    words: [leaning, leans, upper body]
+  - name: stance geometry
+    reason: The shape of the stance (its length, knee bend and foot direction) is the base the technique is built on.
+    words: [back knee, toes, knees straight]

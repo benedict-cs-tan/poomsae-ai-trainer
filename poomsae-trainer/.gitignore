@@ -1,0 +1,17 @@
+venv/
+videos/
+models/
+poses/
+out/
+*.mp4
+*.mov
+*.task
+*.pt
+*.npz
+*.npy
+__pycache__/
+references/*.pdf
+tests/Brown ECTC 2026/
+tests/*.mp4
+uploads/
+profiles.db
